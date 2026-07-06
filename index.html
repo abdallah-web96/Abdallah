@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abdallah Khalid | Student Developer & Creative Designer</title>
+  <meta name="description" content="Portfolio of Abdallah Khalid - Student, Web Developer & Creative Designer. Showcasing projects, skills, and creative work.">
+  <meta name="keywords" content="Abdallah Khalid, Web Developer, Portfolio, HTML, CSS, JavaScript, Python, Designer">
+  <meta name="author" content="Abdallah Khalid">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Abdallah Khalid | Student Developer & Creative Designer">
+  <meta property="og:description" content="Portfolio of Abdallah Khalid - Student, Web Developer & Creative Designer.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abdallahkhalid.dev">
+  <meta property="og:image" content="https://abdallahkhalid.dev/assets/og-image.jpg">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Abdallah Khalid | Student Developer & Creative Designer">
+  <meta name="twitter:description" content="Portfolio of Abdallah Khalid - Student, Web Developer & Creative Designer.">
+  
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-container">
+      <div class="loader-ring">
+        <div class="loader-ring-inner"></div>
+      </div>
+      <div class="loader-text">
+        <span class="loader-letter">A</span>
+        <span class="loader-letter">B</span>
+        <span class="loader-letter">D</span>
+        <span class="loader-letter">A</span>
+        <span class="loader-letter">L</span>
+        <span class="loader-letter">L</span>
+        <span class="loader-letter">A</span>
+        <span class="loader-letter">H</span>
+        <span class="loader-space"></span>
+        <span class="loader-letter">K</span>
+        <span class="loader-letter">H</span>
+        <span class="loader-letter">A</span>
+        <span class="loader-letter">L</span>
+        <span class="loader-letter">I</span>
+        <span class="loader-letter">D</span>
+      </div>
+      <div class="loader-bar">
+        <div class="loader-progress"></div>
+      </div>
+      <p class="loader-subtitle">Loading Experience...</p>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Particles Background -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-bracket">&lt;</span>AK<span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about" data-key="nav-about">About</a></li>
+        <li><a href="#skills" data-key="nav-skills">Skills</a></li>
+        <li><a href="#projects" data-key="nav-projects">Projects</a></li>
+        <li><a href="#certificates" data-key="nav-certificates">Certificates</a></li>
+        <li><a href="#blog" data-key="nav-blog">Blog</a></li>
+        <li><a href="#contact" data-key="nav-contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="nav-btn" title="Switch Language">
+          <i class="fas fa-globe"></i> <span id="lang-label">EN</span>
+        </button>
+        <button id="theme-toggle" class="nav-btn" title="Toggle Theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button id="music-toggle" class="nav-btn" title="Toggle Music">
+          <i class="fas fa-music"></i>
+        </button>
+        <button id="ai-toggle" class="nav-btn" title="AI Assistant">
+          <i class="fas fa-robot"></i>
+        </button>
+        <button id="menu-toggle" class="nav-btn mobile-only">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu">
+    <ul>
+      <li><a href="#about" data-key="nav-about">About</a></li>
+      <li><a href="#skills" data-key="nav-skills">Skills</a></li>
+      <li><a href="#projects" data-key="nav-projects">Projects</a></li>
+      <li><a href="#certificates" data-key="nav-certificates">Certificates</a></li>
+      <li><a href="#blog" data-key="nav-blog">Blog</a></li>
+      <li><a href="#contact" data-key="nav-contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- AI Assistant Popup -->
+  <div id="ai-assistant" class="hidden">
+    <div class="ai-header">
+      <div class="ai-avatar">
+        <i class="fas fa-robot"></i>
+      </div>
+      <div class="ai-info">
+        <h4 data-key="ai-title">AI Assistant</h4>
+        <span class="ai-status" data-key="ai-online">Online</span>
+      </div>
+      <button id="ai-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="ai-messages" id="ai-messages">
+      <div class="ai-message bot">
+        <p data-key="ai-greeting">Hello! I'm your AI assistant. How can I help you explore Abdallah's portfolio today?</p>
+      </div>
+    </div>
+    <div class="ai-input-area">
+      <input type="text" id="ai-input" placeholder="Ask me anything..." data-key="ai-placeholder">
+      <button id="ai-send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="aurora-bg"></div>
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span data-key="hero-badge">Student Developer & Creative Designer</span>
+      </div>
+      <h1 class="hero-title">
+        <span data-key="hero-hi">Hi, I'm</span><br>
+        <span class="hero-name">Abdallah Khalid</span>
+      </h1>
+      <div class="hero-typing">
+        <span id="typing-text"></span>
+        <span class="typing-cursor">|</span>
+      </div>
+      <p class="hero-desc" data-key="hero-desc">
+        Passionate about building beautiful, functional, and user-friendly digital experiences. 
+        I blend creativity with code to bring ideas to life.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary ripple-btn">
+          <i class="fas fa-rocket"></i> <span data-key="btn-projects">View Projects</span>
+        </a>
+        <a href="#contact" class="btn btn-secondary ripple-btn">
+          <i class="fas fa-envelope"></i> <span data-key="btn-contact">Get In Touch</span>
+        </a>
+        <button id="cv-download" class="btn btn-outline ripple-btn">
+          <i class="fas fa-download"></i> <span data-key="btn-cv">Download CV</span>
+        </button>
+      </div>
+      <div class="hero-stats-row">
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="12">0</span>
+          <span class="hero-stat-label" data-key="stat-projects">Projects</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="7">0</span>
+          <span class="hero-stat-label" data-key="stat-skills">Skills</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="500">0</span>
+          <span class="hero-stat-label" data-key="stat-hours">Hours</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-image-wrapper">
+        <div class="hero-image-glow"></div>
+        <div class="hero-image-inner">
+          <div class="hero-avatar">
+            <span class="avatar-initials">AK</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="mouse">
+        <div class="wheel"></div>
+      </div>
+      <span data-key="scroll-down">Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-key="tag-about">About Me</span>
+        <h2 class="section-title" data-key="title-about">Who I Am</h2>
+        <p class="section-subtitle" data-key="subtitle-about">My journey, my passion, my vision</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card glass reveal">
+          <div class="about-icon"><i class="fas fa-user-astronaut"></i></div>
+          <h3 data-key="about-who-title">Who I Am</h3>
+          <p data-key="about-who-text">
+            I'm Abdallah Khalid, a dedicated student developer with a burning passion for technology and design. 
+            I believe in the power of code to transform ideas into reality and make a positive impact on the world.
+          </p>
+        </div>
+        <div class="about-card glass reveal">
+          <div class="about-icon"><i class="fas fa-road"></i></div>
+          <h3 data-key="about-journey-title">My Learning Journey</h3>
+          <p data-key="about-journey-text">
+            My journey began with curiosity about how websites work. From my first "Hello World" to building full-stack applications, 
+            every step has been a thrilling adventure of discovery, challenges, and growth.
+          </p>
+        </div>
+        <div class="about-card glass reveal">
+          <div class="about-icon"><i class="fas fa-bullseye"></i></div>
+          <h3 data-key="about-goals-title">My Goals</h3>
+          <p data-key="about-goals-text">
+            I aim to become a world-class developer who creates meaningful digital experiences. 
+            My goal is to master modern technologies, contribute to open-source, and inspire others to start their coding journey.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-key="tag-skills">My Arsenal</span>
+        <h2 class="section-title" data-key="title-skills">Skills & Expertise</h2>
+        <p class="section-subtitle" data-key="subtitle-skills">Technologies I work with</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card glass reveal" data-skill="HTML">
+          <div class="skill-icon"><i class="fab fa-html5"></i></div>
+          <h3>HTML</h3>
+          <div class="skill-bar"><div class="skill-progress" data-width="95"></div></div>
+          <span class="skill-percent">95%</span>
+        </div>
+        <div class="skill-card glass reveal" data-skill="CSS">
+          <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+          <h3>CSS</h3>
+          <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
+          <span class="skill-percent">90%</span>
+        </div>
+        <div class="skill-card glass reveal" data-skill="JavaScript">
+          <div class="skill-icon"><i class="fab fa-js"></i></div>
+          <h3>JavaScript</h3>
+          <div class="skill-bar"><div class="skill-progress" data-width="85"></div></div>
+          <span class="skill-percent">85%</span>
+        </div>
+        <div class="skill-card glass reveal" data-skill="Python">
+          <div class="skill-icon"><i class="fab fa-python"></i></div>
+          <h3>Python</h3>
+          <div class="skill-bar"><div class="skill-progress" data-width="80"></div></div>
+          <span class="skill-percent">80%</span>
+        </div>
+        <div class="skill-card glass reveal" data-skill="Web Development">
+          <div class="skill-icon"><i class="fas fa-globe"></i></div>
+          <h3 data-key="skill-webdev">Web Development</h3>
+          <div class="skill-bar"><div class="skill-progress" data-width="88"></div></div>
+          <span class="skill-percent">88%</span>
+        </div>
+        <div class="skill-card glass reveal" data-skill="Designing">
+          <div class="skill-icon"><i class="fas fa-paint-brush"></i></div>
+          <h3 data-key="skill-design">Designing</h3>
+          <div class="skill-bar"><div class="skill-progress" data-width="82"></div></div>
+          <span class="skill-percent">82%</span>
+        </div>
+        <div class="skill-card glass reveal" data-skill="Creativity">
+          <div class="skill-icon"><i class="fas fa-lightbulb"></i></div>
+          <h3 data-key="skill-creativity">Creativity</h3>
+          <div class="skill-bar"><div class="skill-progress" data-width="92"></div></div>
+          <span class="skill-percent">92%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Personal Qualities Section -->
+  <section id="qualities" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-key="tag-qualities">Character</span>
+        <h2 class="section-title" data-key="title-qualities">Personal Qualities</h2>
+        <p class="section-subtitle" data-key="subtitle-qualities">What defines me as a person</p>
+      </div>
+      <div class="qualities-grid">
+        <div class="quality-card glass reveal">
+          <div class="quality-icon"><i class="fas fa-spa"></i></div>
+          <h3 data-key="quality-calm">Calm</h3>
+        </div>
+        <div class="quality-card glass reveal">
+          <div class="quality-icon"><i class="fas fa-handshake"></i></div>
+          <h3 data-key="quality-trust">Trustworthy</h3>
+        </div>
+        <div class="quality-card glass reveal">
+          <div class="quality-icon"><i class="fas fa-brain"></i></div>
+          <h3 data-key="quality-intelligent">Intelligent</h3>
+        </div>
+        <div class="quality-card glass reveal">
+          <div class="quality-icon"><i class="fas fa-laugh-beam"></i></div>
+          <h3 data-key="quality-funny">Funny</h3>
+        </div>
+        <div class="quality-card glass reveal">
+          <div class="quality-icon"><i class="fas fa-hands-helping"></i></div>
+          <h3 data-key="quality-helpful">Helpful</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hobbies Section -->
+  <section id="hobbies" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-key="tag-hobbies">Interests</span>
+        <h2 class="section-title" data-key="title-hobbies">Hobbies & Passions</h2>
+        <p class="section-subtitle" data-key="subtitle-hobbies">What I love to do in my free time</p>
+      </div>
+      <div class="hobbies-grid">
+        <div class="hobby-card glass reveal">
+          <div class="hobby-icon"><i class="fas fa-futbol"></i></div>
+          <h3 data-key="hobby-football">Football</h3>
+        </div>
+        <div class="hobby-card glass reveal">
+          <div class="hobby-icon"><i class="fas fa-code"></i></div>
+          <h3 data-key="hobby-coding">Coding</h3>
+        </div>
+        <div class="hobby-card glass reveal">
+          <div class="hobby-icon"><i class="fas fa-palette"></i></div>
+          <h3 data-key="hobby-designing">Designing</h3>
+        </div>
+        <div class="hobby-card glass reveal">
+          <div class="hobby-icon"><i class="fas fa-book-open"></i></div>
+          <h3 data-key="hobby-learning">Learning</h3>
+        </div>
+        <div class="hobby-card glass reveal">
+          <div class="hobby-icon"><i class="fas fa-puzzle-piece"></i></div>
+          <h3 data-key="hobby-problem">Problem Solving</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-key="tag-education">Education</span>
+        <h2 class="section-title" data-key="title-education">Learning Journey</h2>
+        <p class="section-subtitle" data-key="subtitle-education">My path of knowledge and growth</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass">
+            <span class="timeline-date" data-key="edu-current">Present</span>
+            <h3 data-key="edu-current-title">Student Developer</h3>
+            <p data-key="edu-current-desc">Currently studying and mastering web development, programming, and design. Building real-world projects every day.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass">
+            <span class="timeline-date" data-key="edu-past">Past</span>
+            <h3 data-key="edu-past-title">Started Coding Journey</h3>
+            <p data-key="edu-past-desc">Discovered the world of programming and fell in love with creating things with code.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass">
+            <span class="timeline-date" data-key="edu-future">Future</span>
+            <h3 data-key="edu-future-title">Full-Stack Developer</h3>
+            <p data-key="edu-future-desc">Aiming to become a professional full-stack developer with expertise in modern frameworks and technologies.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-key="tag-projects">Portfolio</span>
+        <h2 class="section-title" data-key="title-projects">My Projects</h2>
+        <p class="section-subtitle" data-key="subtitle-projects">Things I've built with passion</p>
+      </div>
+      <div class="project-filters">
+        <button class="filter-btn active" data-filter="all" data-key="filter-all">All</button>
+        <button class="filter-btn" data-filter="web" data-key="filter-web">Web</button>
+        <button class="filter-btn" data-filter="design" data-key="filter-design">Design</button>
+        <button class="filter-btn" data-filter="app" data-key="filter-app">App</button>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card glass reveal" data-category="web">
+          <div class="project-image">
+            <div class="project-img-placeholder">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+            <div class="project-overlay">
+              <a href="#" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+              <a href="#" class="project-link" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>Portfolio Website</h3>
+            <p data-key="project-portfolio-desc">A premium personal portfolio showcasing skills, projects, and creative work with modern animations.</p>
+            <div class="project-tags">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-card glass reveal" data-category="web">
+          <div class="project-image">
+            <div class="project-img-placeholder">
+              <i class="fas fa-rocket"></i>
+            </div>
+            <div class="project-overlay">
+              <a href="#" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+              <a href="#" class="project-link" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>Landing Page</h3>
+            <p data-key="project-landing-desc">A stunning landing page with smooth animations, responsive design, and conversion-focused layout.</p>
+            <div class="project-tags">
+              <span>HTML</span><span>CSS</span><span>JS</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-card glass reveal" data-category="web">
+          <div class="project-image">
+            <div class="project-img-placeholder">
+              <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="project-overlay">
+              <a href="#" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+              <a href="#" class="project-link" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>Business Website</h3>
+            <p data-key="project-business-desc">A professional business website with modern UI, contact forms, and SEO optimization.</p>
+            <div class="project-tags">
+              <span>HTML</span><span>CSS</span><span>JS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificates Section -->
+  <section id="certificates" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-key="tag-certificates">Achievements</span>
+        <h2 class="section-title" data-key="title-certificates">Certificates</h2>
+        <p class="section-subtitle" data-key="subtitle-certificates">Recognitions and accomplishments</p>
+      </div>
+      <div class="certificates-grid">
+        <div class="certificate-card glass reveal">
+          <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+          <h3 data-key="cert-html">HTML Fundamentals</h3>
+          <p data-key="cert-html-desc">Mastered the building blocks of the web</p>
+          <span class="cert-status" data-key="cert-completed">Completed</span>
+        </div>
+        <div class="certificate-card glass reveal">
+          <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+          <h3 data-key="cert-css">CSS Styling</h3>
+          <p data-key="cert-css-desc">Learned to style beautiful web pages</p>
+          <span class="cert-status" data-key="cert-completed">Completed</span>
+        </div>
+        <div class="certificate-card glass reveal">
+          <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+          <h3 data-key="cert-js">JavaScript Basics</h3>
+          <p data-key="cert-js-desc">Started the journey into programming logic</p>
+          <span class="cert-status" data-key="cert-completed">Completed</span>
+        </div>
+        <div class="certificate-card glass reveal">
+          <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+          <h3 data-key="cert-responsive">Responsive Design</h3>
+          <p data-key="cert-responsive-desc">Building websites that work everywhere</p>
+          <span class="cert-status" data-key="cert-completed">Completed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Section -->
+  <section id="statistics" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-key="tag-stats">Numbers</span>
+        <h2 class="section-title" data-key="title-stats">Statistics</h2>
+        <p class="section-subtitle" data-key="subtitle-stats">By the numbers</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card glass reveal">
+          <div class="stat-icon"><i class="fas fa-project-diagram"></i></div>
+          <span class="stat-number" data-count="12">0</span>
+          <span class="stat-label" data-key="stat-projects">Projects</span>
+        </div>
+        <div class="stat-card glass reveal">
+          <div class="stat-icon"><i class="fas fa-code"></i></div>
+          <span class="stat-number" data-count="7">0</span>
+          <span class="stat-label" data-key="stat-skills">Skills</span>
+        </div>
+        <div class="stat-card glass reveal">
+          <div class="stat-icon"><i class="fas fa-clock"></i></div>
+          <span class="stat-number" data-count="500">0</span>
+          <span class="stat-label" data-key="stat-hours">Learning Hours</span>
+        </div>
+        <div class="stat-card glass reveal">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <span class="stat-number" data-count="1000" id="visitor-counter">0</span>
+          <span class="stat-label" data-key="stat-visitors">Visitors</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-key="tag-testimonials">Reviews</span>
+        <h2 class="section-title" data-key="title-testimonials">Testimonials</h2>
+        <p class="section-subtitle" data-key="subtitle-testimonials">What people say about me</p>
+      </div>
+      <div class="testimonials-slider">
+        <div class="testimonial-card glass reveal active">
+          <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+          <p data-key="testimonial-1">"Abdallah is an incredibly talented and dedicated student. His passion for coding is contagious, and he consistently delivers high-quality work."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">T</div>
+            <div>
+              <h4 data-key="testimonial-1-name">Teacher</h4>
+              <span data-key="testimonial-1-role">Computer Science Instructor</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card glass reveal">
+          <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+          <p data-key="testimonial-2">"Working with Abdallah on projects has been amazing. He's creative, reliable, and always brings fresh ideas to the table."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">F</div>
+            <div>
+              <h4 data-key="testimonial-2-name">Friend</h4>
+              <span data-key="testimonial-2-role">Fellow Developer</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card glass reveal">
+          <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+          <p data-key="testimonial-3">"His attention to detail and design sense is remarkable for someone his age. Abdallah has a bright future ahead in tech."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">M</div>
+            <div>
+              <h4 data-key="testimonial-3-name">Mentor</h4>
+              <span data-key="testimonial-3-role">Senior Developer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Section -->
+  <section id="blog" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-key="tag-blog">Blog</span>
+        <h2 class="section-title" data-key="title-blog">Latest Articles</h2>
+        <p class="section-subtitle" data-key="subtitle-blog">Thoughts on coding and learning</p>
+      </div>
+      <div class="blog-grid">
+        <article class="blog-card glass reveal">
+          <div class="blog-image">
+            <div class="blog-img-placeholder"><i class="fas fa-code"></i></div>
+          </div>
+          <div class="blog-content">
+            <span class="blog-date">June 2026</span>
+            <h3 data-key="blog-1-title">My First Steps in Web Development</h3>
+            <p data-key="blog-1-desc">How I started my journey into the world of web development and what I learned along the way.</p>
+            <a href="#" class="blog-read-more" data-key="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="blog-card glass reveal">
+          <div class="blog-image">
+            <div class="blog-img-placeholder"><i class="fas fa-lightbulb"></i></div>
+          </div>
+          <div class="blog-content">
+            <span class="blog-date">May 2026</span>
+            <h3 data-key="blog-2-title">Why I Love Problem Solving</h3>
+            <p data-key="blog-2-desc">The joy of breaking down complex problems and finding elegant solutions through code.</p>
+            <a href="#" class="blog-read-more" data-key="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="blog-card glass reveal">
+          <div class="blog-image">
+            <div class="blog-img-placeholder"><i class="fas fa-rocket"></i></div>
+          </div>
+          <div class="blog-content">
+            <span class="blog-date">April 2026</span>
+            <h3 data-key="blog-3-title">Building My Portfolio from Scratch</h3>
+            <p data-key="blog-3-desc">The process, challenges, and excitement of creating this very portfolio website.</p>
+            <a href="#" class="blog-read-more" data-key="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-key="tag-contact">Contact</span>
+        <h2 class="section-title" data-key="title-contact">Get In Touch</h2>
+        <p class="section-subtitle" data-key="subtitle-contact">Let's create something amazing together</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-card glass reveal">
+            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <h3 data-key="contact-whatsapp">WhatsApp</h3>
+            <a href="https://wa.me/255617848969" target="_blank">+255 617 848 969</a>
+          </div>
+          <div class="contact-card glass reveal">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <h3 data-key="contact-email">Email</h3>
+            <a href="mailto:abdallahmohd9696@gmail.com">abdallahmohd9696@gmail.com</a>
+          </div>
+          <div class="contact-card glass reveal">
+            <div class="contact-icon"><i class="fab fa-github"></i></div>
+            <h3>GitHub</h3>
+            <a href="https://github.com/abdallahkhalid" target="_blank">@abdallahkhalid</a>
+          </div>
+          <div class="contact-card glass reveal">
+            <div class="contact-icon"><i class="fas fa-qrcode"></i></div>
+            <h3 data-key="contact-qr">QR Code</h3>
+            <button id="qr-btn" class="btn btn-small" data-key="btn-generate">Generate QR</button>
+          </div>
+        </div>
+        <div class="contact-form-wrapper glass reveal">
+          <form id="contact-form">
+            <div class="form-group">
+              <input type="text" id="name" placeholder=" " required>
+              <label for="name" data-key="form-name">Your Name</label>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" placeholder=" " required>
+              <label for="email" data-key="form-email">Your Email</label>
+            </div>
+            <div class="form-group">
+              <input type="text" id="subject" placeholder=" " required>
+              <label for="subject" data-key="form-subject">Subject</label>
+            </div>
+            <div class="form-group">
+              <textarea id="message" rows="5" placeholder=" " required></textarea>
+              <label for="message" data-key="form-message">Your Message</label>
+            </div>
+            <button type="submit" class="btn btn-primary ripple-btn" data-key="btn-send">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QR Code Modal -->
+  <div id="qr-modal" class="modal hidden">
+    <div class="modal-content glass">
+      <button class="modal-close"><i class="fas fa-times"></i></button>
+      <h3 data-key="qr-title">Website QR Code</h3>
+      <canvas id="qr-canvas" width="200" height="200"></canvas>
+      <p data-key="qr-desc">Scan to visit my portfolio</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="#hero" class="footer-logo">
+            <span class="logo-bracket">&lt;</span>AK<span class="logo-bracket">/&gt;</span>
+          </a>
+          <p data-key="footer-desc">Student Developer & Creative Designer. Building the future, one line of code at a time.</p>
+        </div>
+        <div class="footer-links">
+          <h4 data-key="footer-quick">Quick Links</h4>
+          <ul>
+            <li><a href="#about" data-key="nav-about">About</a></li>
+            <li><a href="#skills" data-key="nav-skills">Skills</a></li>
+            <li><a href="#projects" data-key="nav-projects">Projects</a></li>
+            <li><a href="#contact" data-key="nav-contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-social">
+          <h4 data-key="footer-social">Connect</h4>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-live">
+          <span class="live-clock" id="live-clock">00:00:00</span>
+          <span class="live-visitor" id="live-visitor">Visitors: 1,024</span>
+        </div>
+        <p data-key="footer-copy">&copy; 2026 Abdallah Khalid. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="hidden">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden">
+    <i class="fas fa-check-circle"></i>
+    <span id="toast-message">Message sent!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>'''
+
+with open(os.path.join(output_dir, "index.html"), "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("index.html created successfully!")
